@@ -1,4 +1,3 @@
-
 # AI Code Review and Programming Assistant
 
 An AI-powered code review system that analyzes submitted source code, identifies potential programming issues, suggests corrections, and explains improvements.
@@ -14,6 +13,8 @@ The project combines traditional static analysis tools with Google's Gemini API 
 - Explains identified issues and suggests corrections.
 - Provides a web-based interface for submitting code and viewing results.
 - Uses FastAPI to connect the frontend with the analysis services.
+- Combines static analysis findings with AI-generated reviews.
+- Includes an evaluation framework using precision, recall, F1-score, and exact-match accuracy.
 
 ## Supported Languages and Tools
 
@@ -34,6 +35,7 @@ The project combines traditional static analysis tools with Google's Gemini API 
 | AI Integration | Google Gemini API |
 | Static Analysis | Ruff, Cppcheck, PMD |
 | Environment Management | Python Virtual Environment |
+| Evaluation | Python, JSON |
 | Version Control | Git and GitHub |
 
 ## Project Architecture
@@ -45,8 +47,38 @@ The application follows a hybrid analysis approach.
 3. The backend identifies the appropriate static analysis tool.
 4. The submitted code is analyzed using Ruff, Cppcheck, or PMD.
 5. The same source code is sent to Gemini for AI-based review.
-6. The backend combines the results into an API response.
-7. The frontend displays the static analysis findings and Gemini's review.
+6. The backend collects the static analysis findings and Gemini's review.
+7. The frontend displays the results to the user.
+
+### System Workflow
+
+```text
+             User
+               |
+               v
+       Frontend Interface
+        (HTML/CSS/JS)
+               |
+               v
+         FastAPI Backend
+               |
+        +------+------+
+        |             |
+        v             v
+ Static Analysis   Gemini API
+        |             |
+   +----+----+        |
+   |    |    |        |
+ Ruff Cppcheck PMD    |
+   |    |    |        |
+   +----+----+--------+
+               |
+               v
+       Combined Results
+               |
+               v
+       Frontend Display
+```
 
 ## Project Structure
 
@@ -73,9 +105,16 @@ ai-code-review-assistant/
 ├── evaluation/
 │   ├── run_static_evaluation.py
 │   ├── run_gemini_evaluation.py
+│   ├── calculate_metrics.py
+│   ├── calculate_human_scores.py
+│   ├── ground_truth.json
+│   ├── predictions.json
 │   ├── static_results.json
 │   ├── gemini_results.json
 │   ├── gemini_results_initial.json
+│   ├── metrics_results.json
+│   ├── human_evaluation.json
+│   ├── human_scores_results.json
 │   └── evaluation_summary.md
 │
 ├── .env.example
@@ -203,7 +242,7 @@ The response contains:
 
 ## Evaluation
 
-The project was evaluated using nine test cases.
+The project was evaluated using nine test cases across three programming languages.
 
 | Language | Test Cases |
 |---|---:|
@@ -211,6 +250,8 @@ The project was evaluated using nine test cases.
 | C++ | 3 |
 | Java | 3 |
 | **Total** | **9** |
+
+The dataset contains three clean-code examples and six examples with predefined programming issues.
 
 ### Static Analysis Results
 
@@ -226,11 +267,72 @@ The project was evaluated using nine test cases.
 | JAVA02 – Unconditional if statement | PMD | 1 |
 | JAVA03 – Integer division | PMD | 0 |
 
-**Total static analysis findings: 4.**
+**Total raw static analysis findings: 4.**
 
-Gemini successfully generated reviews for all nine test cases and identified several logical and runtime issues that were not detected by the selected static analysis tools.
+Note: Cppcheck generated two findings related to the same underlying uninitialized-variable issue.
 
-For detailed observations, see:
+### Static Analysis Performance
+
+| Tool | Precision | Recall | F1-score | Exact-match Accuracy |
+|---|---:|---:|---:|---:|
+| Ruff | 100% | 50% | 66.67% | 66.67% |
+| Cppcheck | 100% | 50% | 66.67% | 66.67% |
+| PMD | 100% | 50% | 66.67% | 66.67% |
+
+Each static analysis tool was evaluated on three test cases corresponding to its programming language.
+
+### Gemini AI Evaluation
+
+Gemini successfully generated reviews for all nine test cases and identified all six predefined issues.
+
+| Metric | Result |
+|---|---:|
+| Precision | 85.71% |
+| Recall | 100% |
+| F1-score | 92.31% |
+| Exact-match Accuracy | 88.89% |
+
+One false positive was observed: Gemini incorrectly reported an indentation inconsistency in the clean Python test case PY01.
+
+### Hybrid System Evaluation
+
+The hybrid system combines findings from Ruff, Cppcheck, PMD, and Gemini.
+
+| Metric | Result |
+|---|---:|
+| Precision | 85.71% |
+| Recall | 100% |
+| F1-score | 92.31% |
+| Exact-match Accuracy | 88.89% |
+
+The hybrid system achieved the same measured results as Gemini alone on this dataset because Gemini already detected all six predefined issues. Therefore, this evaluation does not establish a measurable performance improvement from combining the tools.
+
+### Rubric-Based Review Evaluation
+
+The quality of the generated reviews was assessed using four criteria on a five-point scale.
+
+| Criterion | Average Score |
+|---|---:|
+| Correctness | 4.44/5 |
+| Explanation Quality | 4.33/5 |
+| Suggestion Relevance | 4.00/5 |
+| Corrected Code Quality | 4.22/5 |
+| **Overall Average** | **4.25/5** |
+
+These are provisional rubric-based ratings assigned during project evaluation. They were not collected through an independent human study.
+
+### Evaluation Methodology
+
+The evaluation metrics were calculated using ground-truth annotations and manually normalized predictions.
+
+The following metrics were used:
+
+- **Precision:** Proportion of detected issues that were correct.
+- **Recall:** Proportion of predefined issues successfully detected.
+- **F1-score:** Harmonic mean of precision and recall.
+- **Exact-match accuracy:** Proportion of test cases where the predicted issue set exactly matched the expected issue set.
+
+For detailed results, observations, and limitations, see:
 
 `evaluation/evaluation_summary.md`
 
@@ -248,7 +350,21 @@ Run Gemini evaluation:
 python -m evaluation.run_gemini_evaluation
 ```
 
+Calculate evaluation metrics:
+
+```bash
+python -m evaluation.calculate_metrics
+```
+
+Calculate rubric-based review scores:
+
+```bash
+python -m evaluation.calculate_human_scores
+```
+
 The results are saved in the `evaluation` directory.
+
+**Note:** Running Gemini evaluation makes API calls and may produce different results between runs. The metrics calculation uses the saved, manually normalized predictions rather than automatically extracting findings from raw Gemini responses.
 
 ## Limitations
 
@@ -256,18 +372,22 @@ The results are saved in the `evaluation` directory.
 - Static analysis tools cannot identify every logical or runtime error.
 - Gemini may occasionally generate false positives or unnecessary suggestions.
 - AI-generated reviews may vary between runs.
-- Submitted code is analyzed but not executed.
+- The evaluation predictions were manually annotated and normalized.
+- The rubric-based scores are provisional and are not an independent human study.
+- The system does not execute submitted source code.
 - Suggested corrections should be reviewed and tested by a developer before use.
 
 ## Future Improvements
 
-- Expand the evaluation dataset.
-- Introduce precision, recall, and F1-score measurements.
+- Expand the evaluation dataset with more test cases and edge cases.
+- Improve automated extraction and normalization of analyzer findings.
+- Evaluate AI review consistency across multiple runs.
 - Improve AI review accuracy and output consistency.
-- Add more programming languages.
+- Introduce structured JSON output for easier processing.
+- Add support for more programming languages.
 - Introduce secure sandboxed code execution and automated testing.
 - Improve result presentation with severity levels and clearer formatting.
-
+- Conduct independent human evaluation with multiple reviewers.
 
 ## License
 
