@@ -1,0 +1,81 @@
+
+{
+    "scoring_scale": {
+        "1": "Very poor",
+        "2": "Poor",
+        "3": "Average",
+        "4": "Good",
+        "5": "Excellent"
+    },
+    "criteria": [
+        "correctness",
+        "explanation_quality",
+        "suggestion_relevance",
+        "corrected_code_quality"
+    ],
+    "evaluations": [
+        {
+            "id": "PY01",
+            "correctness": 4,
+            "explanation_quality": 4,
+            "suggestion_relevance": 3,
+            "corrected_code_quality": 4
+        },
+        {
+            "id": "PY02",
+            "correctness": 4,
+            "explanation_quality": 4,
+            "suggestion_relevance": 4,
+            "corrected_code_quality": 4
+        },
+        {
+            "id": "PY03",
+            "correctness": 5,
+            "explanation_quality": 5,
+            "suggestion_relevance": 5,
+            "corrected_code_quality": 5
+        },
+        {
+            "id": "CPP01",
+            "correctness": 4,
+            "explanation_quality": 4,
+            "suggestion_relevance": 3,
+            "corrected_code_quality": 4
+        },
+        {
+            "id": "CPP02",
+            "correctness": 4,
+            "explanation_quality": 4,
+            "suggestion_relevance": 4,
+            "corrected_code_quality": 4
+        },
+        {
+            "id": "CPP03",
+            "correctness": 5,
+            "explanation_quality": 5,
+            "suggestion_relevance": 5,
+            "corrected_code_quality": 5
+        },
+        {
+            "id": "JAVA01",
+            "correctness": 4,
+            "explanation_quality": 4,
+            "suggestion_relevance": 3,
+            "corrected_code_quality": 3
+        },
+        {
+            "id": "JAVA02",
+            "correctness": 5,
+            "explanation_quality": 4,
+            "suggestion_relevance": 4,
+            "corrected_code_quality": 4
+        },
+        {
+            "id": "JAVA03",
+            "correctness": 5,
+            "explanation_quality": 5,
+            "suggestion_relevance": 5,
+            "corrected_code_quality": 5
+        }
+    ]
+}

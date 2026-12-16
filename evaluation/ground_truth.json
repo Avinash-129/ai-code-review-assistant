@@ -1,0 +1,84 @@
+
+[
+    {
+        "id": "PY01",
+        "language": "python",
+        "expected_issues": []
+    },
+    {
+        "id": "PY02",
+        "language": "python",
+        "expected_issues": [
+            {
+                "category": "code_quality",
+                "rule": "unused_variable",
+                "description": "The variable unused_discount is assigned but never used."
+            }
+        ]
+    },
+    {
+        "id": "PY03",
+        "language": "python",
+        "expected_issues": [
+            {
+                "category": "runtime_error",
+                "rule": "division_by_zero",
+                "description": "An empty list causes division by zero when calculating the average."
+            }
+        ]
+    },
+    {
+        "id": "CPP01",
+        "language": "cpp",
+        "expected_issues": []
+    },
+    {
+        "id": "CPP02",
+        "language": "cpp",
+        "expected_issues": [
+            {
+                "category": "runtime_error",
+                "rule": "uninitialized_variable",
+                "description": "The variable number is read before it is initialized."
+            }
+        ]
+    },
+    {
+        "id": "CPP03",
+        "language": "cpp",
+        "expected_issues": [
+            {
+                "category": "logical_error",
+                "rule": "integer_division",
+                "description": "Integer division truncates the result before it is assigned to a double."
+            }
+        ]
+    },
+    {
+        "id": "JAVA01",
+        "language": "java",
+        "expected_issues": []
+    },
+    {
+        "id": "JAVA02",
+        "language": "java",
+        "expected_issues": [
+            {
+                "category": "code_quality",
+                "rule": "unconditional_if",
+                "description": "The if statement uses a constant true condition and is unnecessary."
+            }
+        ]
+    },
+    {
+        "id": "JAVA03",
+        "language": "java",
+        "expected_issues": [
+            {
+                "category": "logical_error",
+                "rule": "integer_division",
+                "description": "Integer division truncates the result before it is assigned to a double."
+            }
+        ]
+    }
+]

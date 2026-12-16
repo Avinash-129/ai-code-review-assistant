@@ -1,0 +1,29 @@
+
+{
+    "ruff": {
+        "PY01": [],
+        "PY02": ["unused_variable"],
+        "PY03": []
+    },
+    "cppcheck": {
+        "CPP01": [],
+        "CPP02": ["uninitialized_variable"],
+        "CPP03": []
+    },
+    "pmd": {
+        "JAVA01": [],
+        "JAVA02": ["unconditional_if"],
+        "JAVA03": []
+    },
+    "gemini": {
+        "PY01": ["indentation_inconsistency"],
+        "PY02": ["unused_variable"],
+        "PY03": ["division_by_zero"],
+        "CPP01": [],
+        "CPP02": ["uninitialized_variable"],
+        "CPP03": ["integer_division"],
+        "JAVA01": [],
+        "JAVA02": ["unconditional_if"],
+        "JAVA03": ["integer_division"]
+    }
+}

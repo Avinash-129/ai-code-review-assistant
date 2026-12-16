@@ -1,0 +1,11 @@
+{
+    "total_evaluated_cases": 9,
+    "criterion_averages": {
+        "correctness": 4.44,
+        "explanation_quality": 4.33,
+        "suggestion_relevance": 4.0,
+        "corrected_code_quality": 4.22
+    },
+    "overall_average": 4.25,
+    "maximum_score": 5
+}
