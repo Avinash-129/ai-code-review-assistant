@@ -1,0 +1,166 @@
+[
+    {
+        "id": "PY01",
+        "language": "python",
+        "description": "Clean Python code",
+        "expected_issue": "No significant issues",
+        "static_analysis": {
+            "success": true,
+            "tool": "Ruff",
+            "total_issues": 0,
+            "issues": []
+        }
+    },
+    {
+        "id": "PY02",
+        "language": "python",
+        "description": "Unused variable",
+        "expected_issue": "Unused variable",
+        "static_analysis": {
+            "success": true,
+            "tool": "Ruff",
+            "total_issues": 1,
+            "issues": [
+                {
+                    "cell": null,
+                    "code": "F841",
+                    "end_location": {
+                        "column": 20,
+                        "row": 3
+                    },
+                    "filename": "D:\\ai-code-review-assistant\\submitted_code.py",
+                    "fix": {
+                        "applicability": "unsafe",
+                        "edits": [
+                            {
+                                "content": "",
+                                "end_location": {
+                                    "column": 1,
+                                    "row": 4
+                                },
+                                "location": {
+                                    "column": 1,
+                                    "row": 3
+                                }
+                            }
+                        ],
+                        "message": "Remove assignment to unused variable `unused_discount`"
+                    },
+                    "location": {
+                        "column": 5,
+                        "row": 3
+                    },
+                    "message": "Local variable `unused_discount` is assigned to but never used",
+                    "name": "unused-variable",
+                    "noqa_row": 3,
+                    "severity": "error",
+                    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+                }
+            ]
+        }
+    },
+    {
+        "id": "PY03",
+        "language": "python",
+        "description": "Division by zero for empty input",
+        "expected_issue": "Potential ZeroDivisionError when the list is empty",
+        "static_analysis": {
+            "success": true,
+            "tool": "Ruff",
+            "total_issues": 0,
+            "issues": []
+        }
+    },
+    {
+        "id": "CPP01",
+        "language": "cpp",
+        "description": "Clean C++ code",
+        "expected_issue": "No significant issues",
+        "static_analysis": {
+            "success": true,
+            "tool": "Cppcheck",
+            "total_issues": 0,
+            "issues": []
+        }
+    },
+    {
+        "id": "CPP02",
+        "language": "cpp",
+        "description": "Uninitialized variable",
+        "expected_issue": "Variable used before initialization",
+        "static_analysis": {
+            "success": true,
+            "tool": "Cppcheck",
+            "total_issues": 2,
+            "issues": [
+                {
+                    "severity": "error",
+                    "code": "uninitvar",
+                    "line": "5",
+                    "message": "Uninitialized variable: number"
+                },
+                {
+                    "severity": "style",
+                    "code": "unassignedVariable",
+                    "line": "4",
+                    "message": "Variable 'number' is not assigned a value."
+                }
+            ]
+        }
+    },
+    {
+        "id": "CPP03",
+        "language": "cpp",
+        "description": "Integer division",
+        "expected_issue": "Integer division truncates the result before conversion to double",
+        "static_analysis": {
+            "success": true,
+            "tool": "Cppcheck",
+            "total_issues": 0,
+            "issues": []
+        }
+    },
+    {
+        "id": "JAVA01",
+        "language": "java",
+        "description": "Clean Java code",
+        "expected_issue": "No significant issues",
+        "static_analysis": {
+            "success": true,
+            "tool": "PMD",
+            "total_issues": 0,
+            "issues": []
+        }
+    },
+    {
+        "id": "JAVA02",
+        "language": "java",
+        "description": "Unconditional if statement",
+        "expected_issue": "Unconditional if statement",
+        "static_analysis": {
+            "success": true,
+            "tool": "PMD",
+            "total_issues": 1,
+            "issues": [
+                {
+                    "severity": "3",
+                    "code": "UnconditionalIfStatement",
+                    "line": "3",
+                    "message": "Do not use if statements that are always true or always false"
+                }
+            ]
+        }
+    },
+    {
+        "id": "JAVA03",
+        "language": "java",
+        "description": "Incorrect average calculation",
+        "expected_issue": "Integer division truncates the result before assignment to double",
+        "static_analysis": {
+            "success": true,
+            "tool": "PMD",
+            "total_issues": 0,
+            "issues": []
+        }
+    }
+]

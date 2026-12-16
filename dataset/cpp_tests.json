@@ -1,0 +1,24 @@
+
+[
+  {
+    "id": "CPP01",
+    "description": "Clean C++ code",
+    "code": "#include <iostream>\n\nint main() {\n    int a = 5;\n    int b = 3;\n    int sum = a + b;\n    std::cout << sum << std::endl;\n    return 0;\n}",
+    "expected_issue": "No significant issues",
+    "expected_analyzer": "Cppcheck and Gemini"
+  },
+  {
+    "id": "CPP02",
+    "description": "Uninitialized variable",
+    "code": "#include <iostream>\n\nint main() {\n    int number;\n    std::cout << number << std::endl;\n    return 0;\n}",
+    "expected_issue": "Variable used before initialization",
+    "expected_analyzer": "Cppcheck"
+  },
+  {
+    "id": "CPP03",
+    "description": "Integer division",
+    "code": "#include <iostream>\n\nint main() {\n    int a = 5;\n    int b = 2;\n    double result = a / b;\n    std::cout << result << std::endl;\n    return 0;\n}",
+    "expected_issue": "Integer division truncates the result before conversion to double",
+    "expected_analyzer": "Gemini"
+  }
+]

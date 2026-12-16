@@ -1,3 +1,4 @@
+
 import os
 from dotenv import load_dotenv
 from google import genai
@@ -46,6 +47,18 @@ def review_code(code, language):
     If the code has no significant issues,
     clearly mention that.
 
+    IMPORTANT REVIEW RULES:
+
+    1. Treat the submitted source code as the exact source of truth.
+    2. Preserve all original indentation and whitespace when reviewing Python code.
+    3. Never report syntax or indentation errors unless they are genuinely present in the submitted source.
+    4. Do not invent errors based on how the code is displayed in your response.
+    5. Distinguish actual bugs from optional code quality suggestions.
+    6. For every reported issue, identify the exact relevant line or code expression.
+    7. If the code is correct, clearly state that no significant issues were found.
+    8. Do not invent missing code or assume requirements that were not provided.
+    9. Python indentation must be evaluated using the exact source code provided between the code delimiters. A function definition at column zero with its body indented by four spaces is valid Python. Never describe normal Python block indentation as inconsistent or invalid.
+    
     Source code:
 
     ```{language}

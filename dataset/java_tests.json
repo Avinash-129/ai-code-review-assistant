@@ -1,0 +1,24 @@
+
+[
+  {
+    "id": "JAVA01",
+    "description": "Clean Java code",
+    "code": "public class CleanExample {\n    public static void main(String[] args) {\n        int a = 10;\n        int b = 20;\n        int sum = a + b;\n        System.out.println(sum);\n    }\n}",
+    "expected_issue": "No significant issues",
+    "expected_analyzer": "PMD and Gemini"
+  },
+  {
+    "id": "JAVA02",
+    "description": "Unconditional if statement",
+    "code": "public class UnconditionalExample {\n    public static void main(String[] args) {\n        if (true) {\n            System.out.println(\"This condition is always true\");\n        }\n    }\n}",
+    "expected_issue": "Unconditional if statement",
+    "expected_analyzer": "PMD"
+  },
+  {
+    "id": "JAVA03",
+    "description": "Incorrect average calculation",
+    "code": "public class AverageExample {\n    public static void main(String[] args) {\n        int total = 10;\n        int count = 3;\n        double average = total / count;\n        System.out.println(average);\n    }\n}",
+    "expected_issue": "Integer division truncates the result before assignment to double",
+    "expected_analyzer": "Gemini"
+  }
+]

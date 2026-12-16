@@ -1,0 +1,24 @@
+
+[
+  {
+    "id": "PY01",
+    "description": "Clean Python code",
+    "code": "def add(a, b):\n    return a + b\n\nprint(add(5, 3))",
+    "expected_issue": "No significant issues",
+    "expected_analyzer": "Ruff and Gemini"
+  },
+  {
+    "id": "PY02",
+    "description": "Unused variable",
+    "code": "def calculate_total(price, quantity):\n    total = price * quantity\n    unused_discount = 10\n    return total\n\nprint(calculate_total(100, 2))",
+    "expected_issue": "Unused variable",
+    "expected_analyzer": "Ruff"
+  },
+  {
+    "id": "PY03",
+    "description": "Division by zero for empty input",
+    "code": "def calculate_average(numbers):\n    total = sum(numbers)\n    return total / len(numbers)\n\nprint(calculate_average([]))",
+    "expected_issue": "Potential ZeroDivisionError when the list is empty",
+    "expected_analyzer": "Gemini"
+  }
+]
