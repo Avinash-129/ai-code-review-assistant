@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Code Review Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>AI Code Review Assistant</h1>
+        <p>Find bugs. Improve code. Learn better programming.</p>
+    </header>
+
+    <main class="container">
+
+        <section class="editor-section">
+
+            <h2>Submit Your Code</h2>
+
+            <label for="language">Programming Language</label>
+
+            <select id="language">
+                <option value="python">Python</option>
+                <option value="cpp">C++</option>
+                <option value="java">Java</option>
+            </select>
+
+            <label for="code">Your Source Code</label>
+
+            <textarea
+                id="code"
+                placeholder="Paste your code here..."
+            ></textarea>
+
+            <button id="reviewBtn" onclick="reviewCode()">
+                Review Code
+            </button>
+
+        </section>
+
+        <section class="result-section">
+
+            <h2>Code Review Results</h2>
+
+            <div id="result">
+                Your code review will appear here.
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
