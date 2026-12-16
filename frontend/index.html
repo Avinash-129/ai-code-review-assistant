@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,54 +6,142 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AI Code Review Assistant</title>
+    <meta name="description" content="AI-powered code review assistant that detects bugs, analyzes code quality, and suggests improvements.">
+
+    <title>CodeLens | AI Code Review Assistant</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>AI Code Review Assistant</h1>
-        <p>Find bugs. Improve code. Learn better programming.</p>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h1>CodeLens</h1>
+                <span>AI Code Review Assistant</span>
+            </div>
+        </div>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            AI Review Workspace
+        </div>
     </header>
 
+    <!-- Main Content -->
     <main class="container">
 
-        <section class="editor-section">
-
-            <h2>Submit Your Code</h2>
-
-            <label for="language">Programming Language</label>
-
-            <select id="language">
-                <option value="python">Python</option>
-                <option value="cpp">C++</option>
-                <option value="java">Java</option>
-            </select>
-
-            <label for="code">Your Source Code</label>
-
-            <textarea
-                id="code"
-                placeholder="Paste your code here..."
-            ></textarea>
-
-            <button id="reviewBtn" onclick="reviewCode()">
-                Review Code
-            </button>
-
-        </section>
-
-        <section class="result-section">
-
-            <h2>Code Review Results</h2>
-
-            <div id="result">
-                Your code review will appear here.
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div>
+                <span class="eyebrow">INTELLIGENT CODE ANALYSIS</span>
+                <h2>Write better code.<br>Catch bugs earlier.</h2>
+                <p>
+                    Analyze your source code using static analysis
+                    and AI-powered code review.
+                </p>
             </div>
-
         </section>
+
+        <!-- Workspace -->
+        <div class="workspace">
+
+            <!-- Code Editor Panel -->
+            <section class="editor-section">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-label">01 / INPUT</span>
+                        <h2>Code Editor</h2>
+                    </div>
+
+                    <span class="editor-badge">SOURCE CODE</span>
+                </div>
+
+                <div class="editor-controls">
+                    <div>
+                        <label for="language">Programming Language</label>
+                        <select id="language">
+                            <option value="python">Python</option>
+                            <option value="cpp">C++</option>
+                            <option value="java">Java</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="code-editor">
+                    <div class="editor-toolbar">
+                        <div class="window-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span class="file-name">main.source</span>
+                    </div>
+
+                    <textarea
+                        id="code"
+                        spellcheck="false"
+                        placeholder="// Paste your source code here..."
+                        aria-label="Source code editor"
+                    ></textarea>
+                </div>
+
+                <div class="editor-footer">
+                    <span>Supported: Python, C++, Java</span>
+                    <span>Maximum: 20,000 characters</span>
+                </div>
+
+                <button id="reviewBtn" onclick="reviewCode()">
+                    <span>Analyze My Code</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </section>
+
+            <!-- Results Panel -->
+            <section class="result-section">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-label">02 / ANALYSIS</span>
+                        <h2>Review Results</h2>
+                    </div>
+
+                    <span class="result-badge">AI + STATIC</span>
+                </div>
+
+                <div id="result" class="result-content">
+                    <div class="empty-state">
+                        <div class="empty-icon">⌘</div>
+
+                        <h3>Ready to review your code?</h3>
+
+                        <p>
+                            Your analysis results will appear here.
+                            Submit your source code to get started.
+                        </p>
+
+                        <div class="analysis-features">
+                            <span>✓ Bug Detection</span>
+                            <span>✓ Code Quality</span>
+                            <span>✓ AI Suggestions</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <span>CodeLens · AI Code Review Assistant</span>
+            <span>Built with FastAPI, Python & Gemini AI</span>
+        </footer>
 
     </main>
 
@@ -61,3 +149,4 @@
 
 </body>
 </html>
+```

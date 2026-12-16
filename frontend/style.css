@@ -1,124 +1,665 @@
-
-/* General page styling */
-* {
+*{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --background: #0b1120;
+    --surface: #111b2e;
+    --surface-light: #17243a;
+    --border: #263650;
+
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --success: #22c55e;
+    --radius: 14px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f6fb;
-    color: #222;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
 }
 
-/* Header */
-header {
-    background: #172554;
+
+/* 2. Navigation Bar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 6%;
+    background: rgba(17, 27, 46, 0.95);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+
+    border-radius: 12px;
+
+    font-size: 22px;
+    font-weight: 800;
     color: white;
-    text-align: center;
-    padding: 30px 20px;
 }
 
-header h1 {
-    font-size: 30px;
-    margin-bottom: 10px;
+.brand h1 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
 }
 
-header p {
+.brand span {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.nav-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+
+    background: var(--surface-light);
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+}
+
+
+/* 3. Main Container */
+
+.container {
+    width: 90%;
+    max-width: 1450px;
+
+    margin: 0 auto;
+    padding: 45px 0 25px;
+}
+
+
+/* 4. Welcome Section */
+
+.welcome-section {
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: #818cf8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.welcome-section h2 {
+    margin: 12px 0;
+    font-size: clamp(27px, 4vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.welcome-section p {
+    max-width: 580px;
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+
+/* 5. Workspace Layout */
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 24px;
+
+    align-items: stretch;
+}
+
+
+/* 6. Editor and Results Panels */
+
+.editor-section,
+.result-section {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 25px;
+
+    min-width: 0;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.panel-label {
+    color: #818cf8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.panel-header h2 {
+    font-size: 21px;
+    margin-top: 5px;
+    color: var(--text-primary);
+}
+
+.editor-badge,
+.result-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+
+    padding: 6px 10px;
+    border-radius: 6px;
+
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.12);
+
+    border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+
+/* 7. Editor Controls */
+
+.editor-controls {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
     color: #cbd5e1;
 }
 
-/* Main layout */
-.container {
-    width: 90%;
-    max-width: 1100px;
-    margin: 35px auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-}
-
-/* Editor and result panels */
-.editor-section,
-.result-section {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-}
-
-h2 {
-    margin-bottom: 20px;
-    color: #172554;
-}
-
-/* Form elements */
-label {
-    display: block;
-    margin: 15px 0 8px;
-    font-weight: bold;
-}
-
-select,
-textarea {
+select {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
+    max-width: 230px;
+
+    padding: 11px 14px;
+
+    background: var(--surface-light);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
     font-size: 14px;
+    outline: none;
+
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+select:focus {
+    border-color: var(--primary);
+}
+
+select option {
+    background: var(--surface);
+    color: var(--text-primary);
+}
+
+
+/* 8. Code Editor */
+
+.code-editor {
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #080e1a;
+}
+
+.editor-toolbar {
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 0 14px;
+
+    background: #131e30;
+    border-bottom: 1px solid var(--border);
+}
+
+.window-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.window-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #475569;
+}
+
+.window-dots span:nth-child(1) {
+    background: #f87171;
+}
+
+.window-dots span:nth-child(2) {
+    background: #fbbf24;
+}
+
+.window-dots span:nth-child(3) {
+    background: #4ade80;
+}
+
+.file-name {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-family: Consolas, monospace;
 }
 
 textarea {
-    height: 350px;
-    resize: vertical;
-    font-family: Consolas, monospace;
-    line-height: 1.5;
-    background: #f8fafc;
-}
+    display: block;
 
-/* Review button */
-button {
     width: 100%;
-    margin-top: 18px;
-    padding: 14px;
-    background: #2563eb;
-    color: white;
+    height: 390px;
+
+    padding: 20px;
+
+    resize: vertical;
+
+    background: #080e1a;
+    color: #dbeafe;
+
     border: none;
-    border-radius: 7px;
-    font-size: 16px;
-    font-weight: bold;
+    outline: none;
+
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.7;
+
+    tab-size: 4;
+}
+
+textarea::placeholder {
+    color: #475569;
+}
+
+textarea:focus {
+    box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.35);
+}
+
+
+/* 9. Editor Footer */
+
+.editor-footer {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 10px;
+    flex-wrap: wrap;
+
+    margin-top: 12px;
+
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+
+/* 10. Review Button */
+
+#reviewBtn {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 22px;
+    padding: 14px 18px;
+
+    background: linear-gradient(135deg, #6366f1, #7c3aed);
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+
     cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        opacity 0.2s;
 }
 
-button:hover {
-    background: #1d4ed8;
+#reviewBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 22px rgba(99, 102, 241, 0.3);
 }
 
-button:disabled {
-    background: #94a3b8;
+#reviewBtn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+#reviewBtn:disabled {
+    opacity: 0.55;
     cursor: not-allowed;
 }
 
-/* Review results */
-#result {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 18px;
-    min-height: 350px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+.button-arrow {
+    font-size: 20px;
 }
 
-/* Mobile responsiveness */
-@media (max-width: 768px) {
-    .container {
+
+/* 11. Results Panel */
+
+#result {
+    min-height: 390px;
+
+    padding: 20px;
+
+    background: #0c1525;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: #cbd5e1;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+}
+
+/* Empty Results State */
+
+.empty-state {
+    min-height: 340px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 20px;
+}
+
+.empty-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    border-radius: 18px;
+
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+
+    color: #a5b4fc;
+    font-size: 30px;
+}
+
+.empty-state h3 {
+    color: var(--text-primary);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    max-width: 300px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.analysis-features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.analysis-features span {
+    padding: 6px 9px;
+
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.08);
+
+    border: 1px solid rgba(34, 197, 94, 0.18);
+    border-radius: 6px;
+
+    font-size: 10px;
+}
+
+
+/* 12. Result Content Formatting */
+
+#result h1,
+#result h2,
+#result h3 {
+    color: #e2e8f0;
+    margin: 14px 0 8px;
+}
+
+#result p {
+    margin-bottom: 10px;
+}
+
+#result pre {
+    max-width: 100%;
+    overflow-x: auto;
+
+    padding: 12px;
+    margin: 12px 0;
+
+    background: #080e1a;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+#result code {
+    font-family: Consolas, monospace;
+    color: #a5b4fc;
+}
+
+#result ul,
+#result ol {
+    padding-left: 22px;
+    margin: 8px 0;
+}
+
+
+/* 13. Footer */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 35px;
+    padding: 20px 0;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+
+/* 14. Tablet Responsiveness */
+
+@media (max-width: 1000px) {
+
+    .workspace {
         grid-template-columns: 1fr;
     }
 
-    header h1 {
-        font-size: 23px;
+    textarea {
+        height: 350px;
     }
+
 }
+
+
+/* 15. Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .brand h1 {
+        font-size: 16px;
+    }
+
+    .brand span {
+        font-size: 10px;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .nav-status {
+        font-size: 0;
+        padding: 10px;
+    }
+
+    .container {
+        width: 92%;
+        padding-top: 30px;
+    }
+
+    .welcome-section {
+        margin-bottom: 25px;
+    }
+
+    .welcome-section h2 {
+        font-size: 29px;
+    }
+
+    .welcome-section p {
+        font-size: 13px;
+    }
+
+    .editor-section,
+    .result-section {
+        padding: 17px;
+    }
+
+    .panel-header h2 {
+        font-size: 18px;
+    }
+
+    .editor-badge,
+    .result-badge {
+        font-size: 8px;
+        padding: 5px 7px;
+    }
+
+    select {
+        max-width: 100%;
+    }
+
+    textarea {
+        height: 300px;
+        padding: 14px;
+        font-size: 12px;
+    }
+
+    #result {
+        min-height: 300px;
+        padding: 14px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+/* Result panel states */
+
+#result[data-state="loading"] {
+    color: #a5b4fc;
+    border-color: rgba(99, 102, 241, 0.4);
+}
+
+#result[data-state="error"] {
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+#result[data-state="success"] {
+    color: #cbd5e1;
+}
+
