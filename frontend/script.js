@@ -14,7 +14,7 @@ async function reviewCode() {
     reviewBtn.textContent = "Reviewing...";
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/review", {
+        const response = await fetch("/review", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
